@@ -1,0 +1,125 @@
+<main id="page">
+<header class="mast">
+  <div class="title-row">
+    <svg class="brand" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#e9532d"/><path d="M7 26h6l3-8 5 18 6-25 4 29 5-20 3 6h6" stroke="#fff6dd" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <h1>Underfoot</h1>
+    <div class="nameplate">A SEISMIC MUSIC BOX<br><strong>WEBNOMOUS &nbsp; / &nbsp; Nº 01</strong></div>
+  </div>
+  <nav>
+    <button class="naked" id="about">How it works</button>
+    <button class="save" id="openSave"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-4.5-4.5L10 13l4.5-4.5M3 13v4h14v-4"/></svg><span>Save score</span></button>
+  </nav>
+</header>
+<section class="lede">
+  <h2>74 tiny earthquakes. <span>One month of music.</span></h2>
+  <div class="meta"><i></i> HAWAIʻI ISLAND <b>●</b> JUNE 2025</div>
+</section>
+<section class="deck" aria-label="Hand-cranked music box">
+  <div class="stamp"><span class="lamp"></span><span id="transportMsg">READY</span><span class="bars"></span><span id="plateTitle">15 TINES · 41 MM</span></div>
+  <div class="scope">
+    <div class="glass"><canvas id="map" width="336" height="310" role="img" aria-label="Hawaiʻi Island with 74 records. Select an event below to hear it."></canvas>
+    </div>
+    <div class="rollouter"><div class="rollview"><canvas id="roll" width="830" height="310" role="img" aria-label="A moving 15-note paper strip. Drag the tape or wind the orange crank. Arrow keys on the position slider also pluck the notes."></canvas></div></div>
+  </div>
+  <div class="readout">
+    <div class="which"><button title="Previous earthquake" aria-label="Previous earthquake" id="prev"><svg width="15" height="18" viewBox="0 0 15 18" fill="none"><path d="M10.5 3l-6 6 6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+    <label><select id="notePick" aria-label="Select an earthquake"></select><span id="noteIndex">01 / 74</span></label>
+    <button title="Next earthquake" aria-label="Next earthquake" id="next"><svg width="15" height="18" viewBox="0 0 15 18" fill="none"><path d="M4.5 3l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="ticker"><span id="date">01 JUN 05:47 UTC</span><span id="depth">6.09 km</span><span id="tone">G5</span></div>
+    <span class="hint" id="wind">Drag the paper or turn the crank <svg width="18" height="17" viewBox="0 0 18 17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12a7 7 0 1 0 4-10m0 8H2V6"/></svg></span>
+  </div>
+  <div class="transport">
+    <button class="rewind" id="reset" title="Rewind" aria-label="Rewind to start"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h2.5v14H3zm3.5 7L17 3v14z"/></svg></button>
+    <button class="play" id="play" aria-label="Play">
+     <svg id="playicon" width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M3 2l13 8-13 8z"/></svg>
+     <svg id="pauseicon" width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true" hidden><path d="M3 2h4v16H3zm8 0h4v16h-4z"/></svg><span id="playtext">Play</span>
+    </button>
+    <div class="position"><canvas id="overview" width="1200" height="48" aria-hidden="true"></canvas><input id="seek" aria-label="Tape position" type="range" min="0" max="120" step="1" value="0"></div>
+    <div class="clock"><span id="elapsed">0:00</span> / <span id="duration">0:30</span></div>
+    <button id="loop" aria-label="Repeat" aria-pressed="false" title="Repeat"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12V9a4 4 0 014-4h11m-3.5-3.5L18 5l-3.5 3.5M19 10v3a4 4 0 01-4 4H4m3.5-3.5L4 17l3.5 3.5"/></svg></button>
+    <div class="volume"><button id="mute" aria-label="Mute" aria-pressed="false"><svg width="21" height="20" viewBox="0 0 21 20" aria-hidden="true"><path fill="currentColor" d="M2 7h4l5-4v14l-5-4H2z"/><path id="waves" d="M14 6q4 4 0 8m3-11q6 7 0 14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><input id="volume" aria-label="Instrument volume" type="range" min="0" max="100" value="67"></div>
+  </div>
+  <div class="session" id="session" hidden>
+    <strong id="filmStatus">Recording</strong><span id="filmInfo">Instrument only</span>
+    <button id="endFilm">Stop recording</button>
+    <a id="filmSave" hidden>Save video</a>
+  </div>
+  <span id="notice" role="status" class="error"></span>
+</section>
+
+<section class="composer" aria-label="Arrange the music">
+  <div class="sentence">
+    <label for="ask">Give it a mood</label>
+    <div class="prompt">
+       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-9v6"/></svg>
+       <input id="ask" maxlength="240" autocomplete="off" spellcheck="false" placeholder="Try a slow wooden lullaby" aria-describedby="help">
+       <button id="arrange">Arrange <span>↵</span></button>
+    </div>
+    <div class="ideas" id="ideas"></div>
+    <div id="help" role="status">The arranger runs on your device. Try a material, a pace or a direction.</div>
+  </div>
+  <div class="manual">
+    <div class="manual-head"><h3>Tune by hand</h3><button id="clear" class="smallink">Reset</button></div>
+    <div class="knobs">
+      <label>Comb<select id="voice"><option>Brass</option><option>Cedar</option><option>Glass</option></select></label>
+      <label>Order<select id="order"><option value="Calendar">By date</option><option value="Meridian">West to east</option><option value="Descent">By depth</option></select></label>
+      <label>Pitch<select id="pitch"><option>Depth</option><option>Longitude</option><option>Magnitude</option></select></label>
+    </div>
+    <div class="switches">
+      <label class="speed"><input type="range" id="bpm" min="60" max="200" step="1" value="120" aria-label="Tempo in beats per minute"><span id="bpmLabel">120 bpm</span></label>
+      <button id="full" title="Use all 15 notes instead of the pentatonic scale" aria-pressed="false">All 15</button>
+      <button id="back" aria-pressed="false">Reverse</button>
+    </div>
+  </div>
+</section>
+
+<section class="inside">
+ <button aria-expanded="false" aria-controls="under" id="see"><span class="lang">OpenUI</span><span>See the score behind the sound</span><span id="insideMark">+</span></button>
+ <div id="under" hidden>
+   <pre id="lang"></pre>
+   <div class="detail"><h3 id="picked">Selected event</h3><p id="geo"></p><p id="fit"></p><p id="reactive"></p><a id="catalog" target="_blank" rel="noopener noreferrer">View the USGS record ↗</a></div>
+ </div>
+</section>
+<footer><button id="aboutMobile" class="smallink">How it works</button><span>Data courtesy of <a href="https://earthquake.usgs.gov/data/comcat/contributor/hvo/" target="_blank" rel="noopener noreferrer">USGS HVO</a> · Coastline from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
+<span><a href="https://github.com/webnomous/underfoot" target="_blank" rel="noopener noreferrer">View source ↗</a> &nbsp; / &nbsp; Webnomous</span></footer>
+</main>
+
+<dialog id="aboutPanel" aria-labelledby="aboutTitle">
+  <div class="dialogtop"><div class="meta">UNDERFOOT &nbsp;/&nbsp; FIELD NOTES</div><button data-dismiss aria-label="Close explanation">×</button></div>
+  <h2 id="aboutTitle">Listen to a month in Hawaiʻi.</h2>
+  <p>Each hole plays one small earthquake from June 2025. This is a musical interpretation of 74 reviewed records below magnitude 2.5 in the Hawaiian Volcano Observatory catalog. All dates are UTC. The sounds are synthesized. The box uses an archived snapshot and provides no live alerts.</p>
+  <h3>Play it yourself</h3>
+  <p>Tap Play, drag the paper, or turn the orange handle. Choose a dot on the island or use the numbered selector to hear one event. With the tape slider focused, use the arrow keys to pluck a step. Space toggles playback outside the controls.</p>
+  <h3>Read the strip</h3>
+  <p>In date order, each position represents six hours. The other two orders space events by rank. Depth maps deeper events to lower notes. Longitude puts higher notes in the east. Magnitude gives higher notes to stronger events. A larger magnitude also makes the pluck louder.</p>
+  <p>The comb has 15 natural notes from C4 to C6. The starting scale uses five notes per octave. The box shifts crowded holes to protect the gaps between punches. Open the score below the player to see the exact time, pitch and offset for each event.</p>
+  <h3>Give it a mood</h3>
+  <p>A small neural classifier recognizes short English descriptions of material, order, pitch and pace. It writes an OpenUI Lang program using a fixed musical vocabulary. The official runtime turns that score into the controls, sound and paper pattern. Unknown settings stay as they were. You can correct any choice by hand.</p>
+  <p>The instrument runs locally in the page with no account. No recording or prompt is uploaded.</p>
+</dialog>
+<dialog id="savePanel" aria-labelledby="saveTitle">
+  <div class="dialogtop"><div class="meta">UNDERFOOT &nbsp;/&nbsp; EXPORT</div><button data-dismiss aria-label="Close export menu">×</button></div>
+  <h2 id="saveTitle">Take the music home.</h2>
+  <p id="exportNotes"></p>
+  <div class="files">
+    <button id="wav">Audio <small>WAV · stereo</small></button>
+    <button id="mid">Notes <small>MIDI · format 0</small></button>
+    <button id="csv">Events <small>CSV · UTC</small></button>
+  </div>
+  <div id="performer" hidden><h3>Film a performance</h3>
+  <p>Record the instrument until the roll ends, up to 65 seconds. Even with playback muted, the film includes the music. No camera, microphone or screen capture.</p>
+  <div class="files"><button id="record">Record while I play</button></div></div>
+  <h3>Make a paper roll</h3>
+  <div class="printarea">
+   <div><button id="preview" title="Show the full strip" aria-label="Show the full size strip"></button></div>
+   <div><p>Six sections join into a 1,008 mm strip. This is a prototype for a 41 mm, 15-note box. Check the ruler and the low C edge against a strip that fits your mechanism.</p>
+   <label class="flip"><input id="flip" type="checkbox"> Put low C on top</label>
+   <p>Print at actual size, portrait, headers off. Trim first. Join A through F, then punch through the overlaps. No physical test yet.</p></div>
+  </div>
+  <div class="files"><button id="svg">Download SVG</button><button id="print">Print sheet</button></div>
+  <div id="saveStatus" role="status"></div>
+</dialog>
+<dialog id="fullSheet" aria-label="Full paper strip"><div class="dialogtop"><span>15 NOTES &nbsp; · &nbsp; 41 MM</span><button data-dismiss aria-label="Close full page">×</button></div><div id="enlarged"></div></dialog>
+<div id="printing" aria-hidden="true"></div>
+<noscript>Turn on JavaScript to wind this music box.</noscript>
