@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { Doc } from "../src/offline-zod.mjs";
+import { z } from "zod/v4";
 import {
   cut,
   events,
@@ -17,6 +19,15 @@ import { midi, paper, ledger } from "../src/file.mjs";
 import { wav, tine } from "../src/sound.mjs";
 import { mapXY } from "../src/face.mjs";
 import { readFileSync } from "node:fs";
+
+test("the offline validator checks ordinary records without compiling code", () => {
+  assert.equal(z.config().jitless, true);
+  const schema = z.object({ name: z.string(), count: z.number() });
+  const row = { name: "June", count: 74 };
+  assert.deepEqual(schema.parse(row), row);
+  assert.equal(schema.safeParse({ ...row, count: "unknown" }).success, false);
+  assert.throws(() => new Doc(), /code generation is disabled/);
+});
 
 test("the snapshot contains 74 distinct, small HV events in June UTC", () => {
   assert.equal(new Set(events.map((x) => x.id)).size, 74);
