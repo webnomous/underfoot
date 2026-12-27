@@ -25,6 +25,20 @@ async function make() {
     entryPoints: [resolve(root, "src/app.mjs")],
     absWorkingDir: root,
     bundle: true,
+    metafile: true,
+    plugins: [
+      {
+        name: "offline-zod",
+        setup(builder) {
+          // jitless alone still ships the compiler. Omit it from the portable HTML.
+          builder.onResolve({ filter: /^\.\/doc\.js$/ }, ({ importer }) => {
+            if (/[\\/]zod[\\/]v4[\\/]core[\\/]/.test(importer)) {
+              return { path: fileURLToPath(new URL("../src/offline-zod.mjs", import.meta.url)) };
+            }
+          });
+        },
+      },
+    ],
     format: "iife",
     write: false,
     legalComments: "inline",
@@ -33,6 +47,10 @@ async function make() {
     platform: "browser",
     target: "es2022",
   });
+  const inputs = Object.keys(src.metafile.inputs);
+  if (!inputs.includes("src/offline-zod.mjs") || inputs.some(p => p.endsWith("/zod/v4/core/doc.js"))) {
+    throw new Error("Check the Zod compiler path before publishing this build.");
+  }
   const js = src.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
   const css = [];
   for (const [family, pkg, file, weight] of fonts) {
